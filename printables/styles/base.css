@@ -1,0 +1,71 @@
+/* Shared tokens and type for every torquespec.org printable.
+   Colours are sRGB hex taken from the site: emerald #047857 is the site's
+   primary (it overrides Tailwind's emerald-600 to this for contrast),
+   #059669 is the logo green, gray-900 the footer band. */
+
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("../fonts/Inter-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "JetBrains Mono"; src: url("../fonts/JetBrainsMono-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --brand: #047857;        /* emerald-700, site primary */
+  --brand-logo: #059669;   /* emerald-600, favicon */
+  --brand-dark: #064e3b;   /* emerald-900 */
+  --brand-tint: #ecfdf5;   /* emerald-50 */
+  --brand-tint-2: #d1fae5; /* emerald-100 */
+  --ink: #111827;          /* gray-900 */
+  --ink-2: #374151;        /* gray-700 */
+  --muted: #6b7280;        /* gray-500 */
+  --rule: #e5e7eb;         /* gray-200 */
+  --paper: #ffffff;
+  --warn: #b45309;
+
+  /* system colour code */
+  --c-wheels: #047857;
+  --c-brakes: #dc2626;
+  --c-suspension: #d97706;
+  --c-engine: #2563eb;
+  --c-ignition: #7c3aed;
+  --c-oil: #0891b2;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: "Inter", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: tabular-nums;
+  -weasy-hyphens: none;
+}
+
+.mono, .num { font-family: "JetBrains Mono", monospace; }
+.num { font-weight: 700; letter-spacing: -0.01em; }
+.muted { color: var(--muted); }
+
+table { border-collapse: collapse; width: 100%; }
+
+.pill {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.logo { display: inline-block; vertical-align: middle; }
+
+/* category swatches */
+.cat-wheels { --c: var(--c-wheels); }
+.cat-brakes { --c: var(--c-brakes); }
+.cat-suspension { --c: var(--c-suspension); }
+.cat-engine { --c: var(--c-engine); }
+.cat-ignition { --c: var(--c-ignition); }
+.cat-oil { --c: var(--c-oil); }

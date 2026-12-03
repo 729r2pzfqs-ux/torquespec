@@ -1,0 +1,82 @@
+{% from "_macros.html" import logo %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Torque Conversion &amp; Socket Reference | torquespec.org</title>
+<meta name="author" content="torquespec.org">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/card.css">
+{% if bleed_css %}<style>{{ bleed_css }}</style>{% endif %}
+</head>
+<body>
+
+<section class="face front">
+  <div class="band">
+    {{ logo("#ffffff", "#047857") }}
+    <div>
+      <h1>Torque Conversion</h1>
+      <div class="kicker">N·m ↔ ft·lb ↔ in·lb</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="tag">Key column shaded</span>
+  </div>
+  <div class="content">
+    <table class="conv">
+      <colgroup>{% for g in range(2) %}<col><col><col><col class="gap">{% endfor %}<col><col><col class="gap"><col><col></colgroup>
+      <thead><tr>
+        {% for g in range(2) %}<th>N·m</th><th>ft·lb</th><th>in·lb</th><th></th>{% endfor %}
+        <th>ft·lb</th><th>N·m</th><th></th><th>ft·lb</th><th>N·m</th>
+      </tr></thead>
+      <tbody>
+      {% for i in range(nm_blocks[0]|length) %}
+        <tr>
+          {% for b in nm_blocks %}{% set r = b[i] %}<td class="k">{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td class="gap"></td>{% endfor %}
+          {% for b in ft_blocks %}{% set r = b[i] %}<td class="k">{{ r[0] }}</td><td>{{ r[1] }}</td>{% if not loop.last %}<td class="gap"></td>{% endif %}{% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="formula">
+      <span><b>1 N·m</b> = 0.7376 ft·lb = 8.851 in·lb</span>
+      <span><b>1 ft·lb</b> = 1.3558 N·m = 12 in·lb</span>
+    </div>
+  </div>
+  <div class="foot"><span>Data from <b>torquespec.org</b> · torquespec.org/convert/</span><span>Exact factors · values rounded for the workbench</span></div>
+</section>
+
+<section class="face back">
+  <div class="band back">
+    {{ logo("#059669", "#ffffff") }}
+    <h1>Inch-Pounds &amp; Socket Sizes</h1>
+  </div>
+  <div class="content cols3">
+    <div>
+      <div class="h">in·lb <small>small fasteners</small></div>
+      <table class="t sock">
+        <thead><tr><th>in·lb</th><th class="r">N·m</th><th class="r">ft·lb</th></tr></thead>
+        <tbody>{% for r in inlb %}<tr><td>{{ r[0] }}</td><td class="s">{{ r[1] }}</td><td class="r">{{ r[2] }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    <div>
+      <div class="h">Hex head <small>wrench / socket</small></div>
+      <table class="t sock">
+        <thead><tr><th>Metric</th><th class="r">mm</th><th>SAE</th><th class="r">in</th></tr></thead>
+        <tbody>{% for m, s in hex_rows %}<tr><td>{{ m[0] }}</td><td class="s">{{ m[1] }}{% if m[2] %} <small>({{ m[2] }})</small>{% endif %}</td><td>{{ s[0] }}</td><td class="s">{{ s[1] }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <p class="src">Metric: ISO 4014/4032 (older DIN size in brackets). SAE: ASME B18.2.1 hex cap screw.</p>
+    </div>
+    <div>
+      <div class="h">Lug nuts <small>socket</small></div>
+      <table class="t sock">
+        <thead><tr><th>Thread</th><th class="r">Socket mm</th></tr></thead>
+        <tbody>{% for r in lug_sockets %}<tr><td>{{ r.thread }}</td><td class="s">{{ r.sockets }}</td></tr>{% endfor %}</tbody>
+      </table>
+      <p class="src">Sizes seen across the {{ lug_models }} models on torquespec.org/lug-nuts/.</p>
+      <div class="qrbox" style="margin-top: 5pt"><img src="{{ qr }}" alt="" style="width: 0.78in; height: 0.78in"><span>torquespec.org/convert/</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Data from <b>torquespec.org</b></span><span>Use a 6-point socket on high-torque fasteners</span></div>
+</section>
+
+</body>
+</html>

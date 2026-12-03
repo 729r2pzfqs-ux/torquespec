@@ -1,0 +1,133 @@
+{% from "_macros.html" import logo, star %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Automotive Torque Specs — Workshop Poster | torquespec.org</title>
+<meta name="author" content="torquespec.org">
+<meta name="description" content="30 common automotive fasteners with torque ranges in ft·lb and N·m.">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/poster.css">
+{% if bleed_css %}<style>{{ bleed_css }}</style>{% endif %}
+</head>
+<body>
+
+<header class="hdr">
+  <div class="brand">{{ logo("#ffffff", "#047857") }} TorqueSpec · Workshop Reference</div>
+  <h1>Automotive Torque Specs</h1>
+  <p class="sub">{{ rows|length }} common fasteners · typical ranges in ft·lb and N·m · colour-coded by system</p>
+  <div class="qr"><img src="{{ qr.home }}" alt=""><span>torquespec.org</span></div>
+</header>
+
+<div class="legend">
+  {% for key, label in categories.items() %}<span class="cat-{{ key }}"><i class="sw"></i>{{ label }}</span>{% endfor %}
+  <span class="spacer"></span>
+  <span><b class="pill crit">Critical</b>safety-critical</span>
+  <span><b class="pill angle">+ Angle</b>torque-angle / TTY</span>
+</div>
+
+<div class="body">
+  <main class="main">
+    <table class="spec">
+      <colgroup><col style="width:3.15in"><col style="width:1.05in"><col style="width:1.15in"><col style="width:0.95in"><col style="width:2.05in"><col></colgroup>
+      <thead>
+        <tr>
+          <th>Fastener</th>
+          <th>Thread</th>
+          <th class="r">ft·lb</th>
+          <th class="r">N·m</th>
+          <th class="scale-head">{{ scale_svg|safe }}</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for cat, group in rows|groupby_ordered("category") %}
+        <tr class="group cat-{{ cat }}"><td colspan="6">{{ categories[cat] }}</td></tr>
+        {% for r in group %}
+        <tr class="row cat-{{ cat }}">
+          <td class="name">{{ r.name }}{% if r.critical %}<b class="pill crit">Critical</b>{% endif %}{% if r.angle %}<b class="pill angle">+ Angle</b>{% endif %}</td>
+          <td class="size">{{ r.size|replace(" / ", "\n") }}</td>
+          <td class="ft r">{{ r.ftlb_text }}</td>
+          <td class="nm r">{{ r.nm_text }}</td>
+          <td class="bar">{{ r.bar|safe }}</td>
+          <td class="note">{{ r.note }}</td>
+        </tr>
+        {% endfor %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </main>
+
+  <aside class="side">
+    <section class="panel">
+      <h2>Lug Nuts by Vehicle Class <small>ft·lb / N·m</small></h2>
+      <table class="cls">
+        {% for c in lug_classes %}
+        <tr class="k{{ loop.index }}">
+          <td class="c">{{ c.cls }}<span>{{ c.examples }}</span></td>
+          <td class="v">{{ c.ftlb }}<small>{{ c.nm }} N·m</small></td>
+        </tr>
+        {% endfor %}
+      </table>
+      <p class="cap">Clean, dry threads. Re-torque after 50–100 miles, especially on alloy wheels.</p>
+    </section>
+
+    <section class="panel">
+      <h2>By Manufacturer <small>ft·lb</small></h2>
+      <table class="mfr">
+        <thead><tr>
+          <th>Make</th>
+          <th class="cat-oil"><i class="sw"></i>Drain<br>plug</th>
+          <th class="cat-brakes"><i class="sw"></i>Caliper<br>pin</th>
+          <th class="cat-brakes"><i class="sw"></i>Caliper<br>bracket</th>
+          <th class="cat-wheels"><i class="sw"></i>Axle<br>nut</th>
+        </tr></thead>
+        <tbody>
+        {% for m in mfr %}
+          <tr><td>{{ m.make }}</td><td>{{ m.drain }}</td><td>{{ m.pin }}</td><td>{{ m.bracket }}</td><td>{{ m.axle }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p class="cap">GM = Chevrolet, GMC, Buick · Stellantis = Ram, Jeep, Dodge. BMW drain plug: M12 / M22. VW/Audi axle bolt: torque then +180°.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Lug Tightening Sequence</h2>
+      <div class="seq">
+        {% for n, order in sequences %}
+        <figure>{{ star(n, order, 98) }}<figcaption>{{ n }}-lug</figcaption></figure>
+        {% endfor %}
+      </div>
+      <p class="cap">Numbers show tightening order. Two passes: snug every nut to about half spec, then bring each to full torque in the same order.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Before You Torque</h2>
+      <ul class="rules">
+        <li><b>Use a calibrated torque wrench.</b> Hand feel is unreliable — even for experienced mechanics.</li>
+        <li><b>Thread condition matters.</b> Rusty or dry threads turn torque into friction, not clamp load.</li>
+        <li><b>Torque-to-yield bolts are single use.</b> Head, rod and many suspension bolts stretch permanently.</li>
+        <li><b>Follow the sequence.</b> Heads, manifolds and covers: centre outward in a star or spiral.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2>Look Up Your Exact Vehicle</h2>
+      <div class="qrs">
+        {% for q in side_qrs %}
+        <a href="{{ q.url }}"><img src="{{ q.img }}" alt=""><b>{{ q.label }}</b><span>{{ q.short }}</span></a>
+        {% endfor %}
+      </div>
+    </section>
+  </aside>
+</div>
+
+<footer class="ftr">
+  <div>
+    <div class="attr">{{ logo("#059669", "#ffffff") }}Data from <span>torquespec.org</span></div>
+    <div>Typical ranges across common passenger vehicles and light trucks · Built {{ built }}</div>
+  </div>
+  <div class="disc">Reference values, not a substitute for the factory service manual. Specs vary by manufacturer, engine and model year — always confirm the figure for your vehicle before final torque.</div>
+</footer>
+
+</body>
+</html>

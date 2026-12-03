@@ -1,0 +1,25 @@
+{# The torquespec.org gear mark, redrawn from favicon.svg so it can be recoloured. #}
+{% macro logo(bg="#059669", fg="#ffffff", cls="logo") -%}
+<svg class="{{ cls }}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" rx="20" fill="{{ bg }}"/><g transform="translate(50,50)"><path d="M-8,-38 L8,-38 L10,-28 Q16,-26 20,-22 L30,-26 L38,-14 L30,-8 Q31,-4 31,0 Q31,4 30,8 L38,14 L30,26 L20,22 Q16,26 10,28 L8,38 L-8,38 L-10,28 Q-16,26 -20,22 L-30,26 L-38,14 L-30,8 Q-31,4 -31,0 Q-31,-4 -30,-8 L-38,-14 L-30,-26 L-20,-22 Q-16,-26 -10,-28 Z" fill="{{ fg }}"/><circle r="13" fill="{{ bg }}"/></g></svg>
+{%- endmacro %}
+
+{# Star tightening sequence for an n-lug wheel. `order` is the site's published sequence. #}
+{% macro star(n, order, size=80, accent="#047857") -%}
+{%- set r = size * 0.33 -%}{%- set c = size / 2 -%}
+<svg width="{{ size }}pt" height="{{ size }}pt" viewBox="0 0 {{ size }} {{ size }}" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="{{ c }}" cy="{{ c }}" r="{{ size * 0.47 }}" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <circle cx="{{ c }}" cy="{{ c }}" r="{{ size * 0.13 }}" fill="#fff" stroke="#d1d5db" stroke-width="1"/>
+  {%- set pts = [] -%}
+  {%- for i in range(n) -%}
+    {%- set a = (i / n) * 6.283185307 - 1.570796327 -%}
+    {%- set _ = pts.append((c + r * a|cos, c + r * a|sin)) -%}
+  {%- endfor -%}
+  <polyline fill="none" stroke="{{ accent }}" stroke-width="1.3" stroke-linejoin="round" stroke-opacity="0.55"
+    points="{% for k in order %}{{ '%.1f' % pts[k-1][0] }},{{ '%.1f' % pts[k-1][1] }} {% endfor %}{{ '%.1f' % pts[order[0]-1][0] }},{{ '%.1f' % pts[order[0]-1][1] }}"/>
+  {%- for i in range(n) -%}
+    {%- set step = order.index(i + 1) + 1 -%}
+    <circle cx="{{ '%.1f' % pts[i][0] }}" cy="{{ '%.1f' % pts[i][1] }}" r="{{ size * 0.085 }}" fill="{{ accent if step == 1 else '#111827' }}"/>
+    <text x="{{ '%.1f' % pts[i][0] }}" y="{{ '%.1f' % (pts[i][1] + size * 0.04) }}" font-family="JetBrains Mono" font-weight="700" font-size="{{ size * 0.11 }}" fill="#fff" text-anchor="middle">{{ step }}</text>
+  {%- endfor -%}
+</svg>
+{%- endmacro %}

@@ -1,0 +1,71 @@
+{% from "_macros.html" import logo, star %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }} | torquespec.org</title>
+<meta name="author" content="torquespec.org">
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" href="../styles/card.css">
+{% if bleed_css %}<style>{{ bleed_css }}</style>{% endif %}
+</head>
+<body>
+{% for c in cards %}
+<section class="face front">
+  <div class="band">
+    {{ logo("#ffffff", "#047857") }}
+    <div>
+      <h1>{{ c.name }}</h1>
+      <div class="kicker">Lug nut torque by model</div>
+    </div>
+    <span class="spacer"></span>
+    <span class="tag">Clean, dry threads · star pattern</span>
+  </div>
+  <div class="content">
+    <table class="t{% if c.dense %} dense{% endif %}">
+      <thead><tr><th>Model</th><th class="r">ft·lb</th><th class="r">N·m</th><th>Thread</th><th class="c">Socket</th><th>Pattern</th></tr></thead>
+      <tbody>
+      {% for r in c.lugs %}
+        <tr style="height: {{ c.row_h }}pt"><td class="n">{{ r.model }}</td><td class="ft r">{{ r.ftlb }}</td><td class="nm r">{{ r.nm }}</td><td class="m">{{ r.thread }}</td><td class="m c">{{ r.socket }}</td><td class="m">{{ r.pattern }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="foot"><span>Data from <b>torquespec.org</b> · {{ c.url_short }}</span><span>Confirm in owner's manual · re-torque after 50–100 mi</span></div>
+</section>
+
+<section class="face back">
+  <div class="band back">
+    {{ logo("#059669", "#ffffff") }}
+    <h1>{{ c.name }} · Service Torque</h1>
+  </div>
+  <div class="content split">
+    <div class="l">
+      {% if c.service %}
+      <div class="h">Common service fasteners <small>· manufacturer typical</small></div>
+      <table class="t">
+        <thead><tr><th>Fastener</th><th class="r">ft·lb</th><th class="r">N·m</th></tr></thead>
+        <tbody>
+        {% for s in c.service %}
+          <tr style="height: {{ c.svc_h }}pt"><td class="n">{{ s.name }}{% if s.detail %}<div class="d">{{ s.detail }}</div>{% endif %}</td><td class="ft r">{{ s.ftlb }}</td><td class="nm r">{{ s.nm }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty"><b>No {{ c.name }}-specific service values in the torquespec.org database yet.</b> Wheel torque is on the front of this card; for brake and suspension fasteners use the factory service manual.</div>
+      {% endif %}
+      <ul class="tips">
+        {% for b, t in c.tips %}<li><b>{{ b }}</b> {{ t }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="r">
+      <div class="qrbox"><img src="{{ c.qr }}" alt=""><b>All {{ c.name }} specs</b><span>{{ c.url_short }}</span></div>
+      <div class="seqs">
+        {% for n, order in c.sequences %}<figure>{{ star(n, order, 44) }}<figcaption>{{ n }}-lug</figcaption></figure>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Data from <b>torquespec.org</b></span><span>Reference values — always confirm against the factory service manual</span></div>
+</section>
+{% endfor %}
+</body>
+</html>
