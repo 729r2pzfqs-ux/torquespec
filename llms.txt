@@ -291,7 +291,7 @@
 - [Toyota RAV4](https://torquespec.org/lug-nuts/toyota/rav4/): 76 ft·lbs / 103 N·m · 5×114.3 · M12×1.5 · 21 mm socket
 - [Toyota Highlander](https://torquespec.org/lug-nuts/toyota/highlander/): 76 ft·lbs / 103 N·m · 5×114.3 · M12×1.5 · 21 mm socket
 - [Toyota Tacoma](https://torquespec.org/lug-nuts/toyota/tacoma/): 83 ft·lbs / 113 N·m · 6×139.7 · M12×1.5 · 21 mm socket
-- [Toyota Tundra](https://torquespec.org/lug-nuts/toyota/tundra/): 97 ft·lbs / 132 N·m · 5×150 · M14×1.5 · 22 mm socket
+- [Toyota Tundra](https://torquespec.org/lug-nuts/toyota/tundra/): 97 ft·lbs / 132 N·m · 5×150 (6×139.7 from 2022) · M14×1.5 · 22 mm socket
 - [Toyota 4Runner](https://torquespec.org/lug-nuts/toyota/4runner/): 83 ft·lbs / 113 N·m · 6×139.7 · M12×1.5 · 21 mm socket
 - [Toyota Prius](https://torquespec.org/lug-nuts/toyota/prius/): 76 ft·lbs / 103 N·m · 5×114.3 · M12×1.5 · 21 mm socket
 - [Toyota Sienna](https://torquespec.org/lug-nuts/toyota/sienna/): 76 ft·lbs / 103 N·m · 5×114.3 · M12×1.5 · 21 mm socket
@@ -302,10 +302,10 @@
 - [Honda Civic](https://torquespec.org/lug-nuts/honda/civic/): 80 ft·lbs / 108 N·m · 5×114.3 · M12×1.5 · 19 mm socket
 - [Honda Accord](https://torquespec.org/lug-nuts/honda/accord/): 80 ft·lbs / 108 N·m · 5×114.3 · M12×1.5 · 19 mm socket
 - [Honda CR-V](https://torquespec.org/lug-nuts/honda/cr-v/): 80 ft·lbs / 108 N·m · 5×114.3 · M12×1.5 · 19 mm socket
-- [Honda Pilot](https://torquespec.org/lug-nuts/honda/pilot/): 94 ft·lbs / 127 N·m · 5×120 · M12×1.5 · 19 mm socket
+- [Honda Pilot](https://torquespec.org/lug-nuts/honda/pilot/): 94 ft·lbs / 127 N·m · 5×120 · M14×1.5 · 19 mm socket
 - [Honda HR-V](https://torquespec.org/lug-nuts/honda/hr-v/): 80 ft·lbs / 108 N·m · 5×114.3 · M12×1.5 · 19 mm socket
 - [Honda Odyssey](https://torquespec.org/lug-nuts/honda/odyssey/): 94 ft·lbs / 127 N·m · 5×120 · M12×1.5 · 19 mm socket
-- [Honda Ridgeline](https://torquespec.org/lug-nuts/honda/ridgeline/): 94 ft·lbs / 127 N·m · 5×120 · M12×1.5 · 19 mm socket
+- [Honda Ridgeline](https://torquespec.org/lug-nuts/honda/ridgeline/): 94 ft·lbs / 127 N·m · 5×120 · M14×1.5 · 19 mm socket
 
 ### Ford
 
